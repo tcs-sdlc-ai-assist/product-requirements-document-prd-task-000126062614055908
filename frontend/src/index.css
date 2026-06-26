@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Custom keyframes for component animations
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/*
+ * Design tokens — light theme (default)
+ * Values are space-separated RGB channels for alpha-capable Tailwind usage:
+ *   rgb(var(--color-X) / <alpha-value>)
+ */
+:root {
+  --color-background: 255 255 255;
+  --color-surface: 255 255 255;
+  --color-surface-raised: 249 250 251;
+  --color-foreground: 17 24 39;
+  --color-foreground-muted: 107 114 128;
+  --color-border: 229 231 235;
+  --color-ring: 59 130 246;
+}
+
+/*
+ * Design tokens — dark theme
+ */
+.dark {
+  --color-background: 10 10 10;
+  --color-surface: 20 20 20;
+  --color-surface-raised: 38 38 38;
+  --color-foreground: 245 245 245;
+  --color-foreground-muted: 163 163 163;
+  --color-border: 38 38 38;
+  --color-ring: 96 165 250;
+}
+
+/*
+ * Base layer — global defaults
+ */
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Smooth scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-neutral-300;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-700;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-600;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
